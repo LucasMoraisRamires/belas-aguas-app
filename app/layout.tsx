@@ -1,3 +1,7 @@
+
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Nunito } from "next/font/google";
 import "./globals.css";
@@ -21,7 +25,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${nunito.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col">
+  <Header />
+  <main className="flex-1">{children}</main>
+  <Footer />
+</body>
     </html>
   );
 }
