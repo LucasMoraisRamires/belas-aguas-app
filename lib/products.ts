@@ -143,3 +143,13 @@ export function formatPrice(price: number | null) {
   if (price === null) return "Consulte o preço";
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(price);
 }
+
+// Can this product go in the cart? It must be available and have a price.
+export function canBuy(product: Product) {
+  return product.available && product.price !== null;
+}
+
+// Numbered plants (like "nº 1") are unique specimens: only 1 per order.
+export function maxQuantity(product: Product) {
+  return product.name.includes("nº") ? 1 : 20;
+}

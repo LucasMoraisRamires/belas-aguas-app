@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import AddToCartButton from "@/components/AddToCartButton";
 import ChatIcon from "@/components/ChatIcon";
 import PlantPhoto from "@/components/PlantPhoto";
 import ProductCard from "@/components/ProductCard";
-import { PRODUCTS, getProductBySlug, getCategory, formatPrice } from "@/lib/products";
+import { PRODUCTS, canBuy, getProductBySlug, getCategory, formatPrice } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,10 +31,12 @@ export default async function ProductPage({ params }: Props) {
     (p) => p.category === product.category && p.slug !== product.slug
   ).slice(0, 3);
 
-  const priceText = product.price === null ? "" : ` (${formatPrice(product.price)})`;
-  const message = product.available
-    ? `Olá! Quero a ${product.name}${priceText}.`
-    : `Olá! Quando a ${product.name} volta a ficar disponível?`;
+  // WhatsApp message for this product alone
+  const message = !product.available
+    ? `Olá! Quando a ${product.name} volta a ficar disponível?`
+    : product.price === null
+      ? `Olá! Gostaria de saber mais sobre a ${product.name}.`
+      : `Olá! Quero a ${product.name} (${formatPrice(product.price)}).`;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -74,11 +77,22 @@ export default async function ProductPage({ params }: Props) {
             )}
           </p>
 
-          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-indigo px-7 text-lg font-bold text-white hover:bg-indigo-dark">
-            <ChatIcon size={20} />
-            {product.available ? "Pedir pelo WhatsApp" : "Avise-me quando voltar"}
-          </a>
+          {canBuy(product) ? (
+            <>
+              <AddToCartButton product={product} />
+              <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-indigo px-7 font-bold text-indigo hover:bg-lavender">
+                <ChatIcon />
+                Pedir só esta pelo WhatsApp
+              </a>
+            </>
+          ) : (
+            <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-indigo px-7 text-lg font-bold text-white hover:bg-indigo-dark">
+              <ChatIcon size={20} />
+              {product.available ? "Consultar pelo WhatsApp" : "Avise-me quando voltar"}
+            </a>
+          )}
 
           <div className="rounded-2xl border border-sand bg-white p-4">
             <p className="text-sm text-muted">Categoria</p>

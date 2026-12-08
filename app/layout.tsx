@@ -1,10 +1,9 @@
-
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Nunito } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { CartProvider } from "@/components/CartProvider";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -26,10 +25,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${nunito.variable}`}>
       <body className="flex min-h-screen flex-col">
-  <Header />
-  <main className="flex-1">{children}</main>
-  <Footer />
-</body>
+        <CartProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartProvider>
+      </body>
     </html>
   );
 }

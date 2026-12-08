@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import ChatIcon from "./ChatIcon";
-import { whatsappLink } from "@/lib/site";
+import CartButton from "./CartButton";
+import MobileMenu from "./MobileMenu";
+import { NAV_LINKS, whatsappLink } from "@/lib/site";
 
 export default function Header() {
   return (
@@ -13,18 +15,26 @@ export default function Header() {
           <span className="font-serif text-2xl font-bold text-indigo">Belas Águas</span>
         </Link>
 
+        {/* Desktop menu: hidden on phones, shown from tablet width (md) up */}
         <nav className="hidden gap-7 text-[15px] font-semibold text-indigo md:flex">
-          <Link href="/#catalogo" className="hover:text-indigo-dark">Catálogo</Link>
-          <Link href="/#paisagismo" className="hover:text-indigo-dark">Paisagismo</Link>
-          <Link href="/#curso" className="hover:text-indigo-dark">Curso de Ninfeias</Link>
+          {NAV_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className="hover:text-indigo-dark">
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <a href={whatsappLink("Olá! Vim pelo site da Belas Águas.")}
-          target="_blank" rel="noopener noreferrer" aria-label="Fale no WhatsApp"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo px-5 font-bold text-white hover:bg-indigo-dark">
-          <ChatIcon />
-          <span className="hidden sm:inline">Fale no WhatsApp</span>
-        </a>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <a href={whatsappLink("Olá! Vim pelo site da Belas Águas.")}
+            target="_blank" rel="noopener noreferrer" aria-label="Fale no WhatsApp"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo px-4 font-bold text-white hover:bg-indigo-dark sm:px-5">
+            <ChatIcon />
+            <span className="hidden sm:inline">Fale no WhatsApp</span>
+          </a>
+          <CartButton />
+          {/* Phone menu: only shown below tablet width */}
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );
