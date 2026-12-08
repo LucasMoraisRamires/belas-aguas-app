@@ -49,7 +49,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </span>
 
         {/* Price on the left, compact button on the right */}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-2">
           <p className="flex flex-col leading-tight">
             {product.oldPrice && (
               <span className="text-sm text-muted line-through">{formatPrice(product.oldPrice)}</span>

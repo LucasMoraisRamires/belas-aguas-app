@@ -36,8 +36,11 @@ export default function QuickAddButton({ product }: { product: Product }) {
         <path d="M9 7a3 3 0 0 1 6 0" />
       </svg>
       {justAdded ? "Adicionado" : reachedMax ? "No carrinho" : "Adicionar"}
-      {!justAdded && !reachedMax && inCart && (
-        <span className="rounded-full bg-white/20 px-2 text-sm">{inCart.quantity}</span>
+      {/* Quantity already in the cart, as a badge on the corner (keeps the button narrow) */}
+      {inCart && (
+        <span className="absolute -right-1 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-violet px-1 text-xs font-bold text-white ring-2 ring-white">
+          {inCart.quantity}
+        </span>
       )}
     </button>
   );
