@@ -43,8 +43,14 @@ export default function Catalogue({ products, categories }: Props) {
   }
 
   return (
-    <section id="catalogo" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
-      <h2 className="mb-5 font-serif text-4xl font-semibold text-indigo">Catálogo</h2>
+    <section id="catalogo" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16">
+      <div className="mb-6 border-t border-sand pt-14">
+  <p className="text-sm font-bold uppercase tracking-[0.12em] text-violet">Catálogo</p>
+  <h2 className="mt-2 font-serif text-4xl font-semibold text-indigo md:text-5xl">Nossas plantas</h2>
+  <p className="mt-2 max-w-xl text-lg text-muted">
+    Filtre por categoria ou busque pelo nome. Todas as plantas são cultivadas no nosso viveiro.
+  </p>
+</div>
 
       {/* Search box */}
       <div className="relative mb-4 max-w-md">

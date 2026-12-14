@@ -3,8 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-6 pt-14 lg:grid-cols-2">
-      <div className="flex flex-col gap-5">
+<section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-14 lg:grid-cols-2 lg:pb-24">      <div className="flex flex-col gap-5">
         <p className="text-sm font-bold uppercase tracking-[0.12em] text-violet">
           Viveiro de plantas aquáticas
         </p>

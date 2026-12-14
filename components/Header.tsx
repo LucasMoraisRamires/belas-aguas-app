@@ -9,10 +9,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-sand bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo.png" alt="Belas Águas" width={48} height={48}
-            className="rounded-full border border-sand" />
-          <span className="font-serif text-2xl font-bold text-indigo">Belas Águas</span>
+     <Link href="/" className="flex items-center gap-3">
+          <Image src="/logo.png" alt="Belas Águas" width={80} height={80} priority
+            className="h-14 w-14 rounded-full border border-sand md:h-16 md:w-16" />
+          <span className="font-serif text-2xl font-bold text-indigo md:text-3xl">Belas Águas</span>
         </Link>
 
         {/* Desktop menu: hidden on phones, shown from tablet width (md) up */}
